@@ -1,0 +1,19 @@
+name: Keep Render Backends Alive
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Perce-Mur
+        run: curl -sf https://eyetech-percemur.onrender.com/health/ || true
+      - name: Ping BuildingScan
+        run: curl -sf https://eyetech-buildingscan.onrender.com/health/ || true
+      - name: Ping TradeLayer
+        run: curl -sf https://eyetech-tradelayer.onrender.com/health/ || true
+      - name: Ping ConstructOptimize
+        run: curl -sf https://eyetech-constructoptimize.onrender.com/health/ || true
